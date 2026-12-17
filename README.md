@@ -1,59 +1,94 @@
-# Luma Weather (Luma Clima)
+<div align="center">
+  <img src="docs/banner.svg" alt="Luma Weather" width="880">
+  <p><sub><strong>🇺🇸 English</strong> · <a href="docs/README.es.md">🇪🇸 Español</a></sub></p>
+  <p>
+    <a href="https://github.com/Santiagoc57/LumaWeather/actions"><img src="https://github.com/Santiagoc57/LumaWeather/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+    <img src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white" alt="Android 8.0+">
+    <img src="https://img.shields.io/badge/no%20accounts-no%20API%20keys-1e88e5" alt="No accounts, no API keys">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
+  </p>
+  <p><strong>An Android app for weather, rain radar and alarms that actually ring. No accounts and no API keys: it only uses open services.</strong></p>
+</div>
 
-App Android de **clima, radar de lluvia y alarmas**. Sin cuentas ni API keys: usa servicios abiertos (Open-Meteo, RainViewer y USGS).
+**Luma Weather** (called *Luma Clima* inside the app) shows the weather the way you want to read it in the morning:
+the next 24 hours as one smooth chart, an animated rain radar, warnings when rain gets close, and alarms that can wake
+you up with a YouTube video. It talks directly to public services (Open-Meteo, RainViewer, SIATA and USGS) from the
+phone; there is no server in between.
 
-> Paquete `com.lumacontrol.clima` · Android 8+ (objetivo Android 14) · Java.
+> [!NOTE]
+> Package `com.lumacontrol.clima` · Android 8+ (targets Android 14) · plain Java. The interface is in Spanish, and the
+> local radar layer covers the Aburrá Valley (Medellín, Colombia).
 
-## Qué hace
+## Features
 
-| | |
-|---|---|
-| **Pronóstico** | Ahora, las próximas 24 horas en un gráfico (temperatura y lluvia), 7 días, sol, UV, calor del suelo, riesgo de incendio y consejos prácticos. Fondo vivo según el clima y la hora. |
-| **Radar** | Radar de lluvia animado (RainViewer y SIATA) en un mapa Leaflet, con zoom, línea de tiempo y resumen en palabras. |
-| **Avisos** | Lluvia en tu radio cada 30 minutos, reporte de la mañana (6:30) y de la noche (7:30 p. m.), sismos notables cerca (USGS). |
-| **Lugares** | Varios lugares guardados, comparados lado a lado en una sola consulta. |
-| **Widget** | Reloj, próxima alarma y clima, redimensionable. |
-| **Alarmas** | Varias alarmas con nombre y días, sonido del teléfono o de YouTube, subida gradual de volumen, pantalla completa con posponer y deslizar para detener, y respaldos para que siempre suene. |
+| Feature | Description |
+| --- | --- |
+| **Forecast** | Now, the next 24 hours in one chart (temperature and rain), 7 days, sun, UV, ground heat, fire risk and practical tips. A live background that follows the weather and the time of day. |
+| **Radar** | Animated rain radar (RainViewer and SIATA) on a Leaflet map, with zoom, a timeline and a summary in words. |
+| **Warnings** | Rain within your radius every 30 minutes, a morning (6:30) and evening (7:30 p.m.) report, and notable earthquakes nearby (USGS). |
+| **Places** | Several saved places, compared side by side with a single request. |
+| **Widget** | Clock, next alarm and weather, resizable. |
+| **Alarms** | Several named alarms with days, phone sound or YouTube, gradual volume, full screen with snooze and swipe to stop, and fallbacks so it always rings. |
 
-## Compilar
+## How it works
 
-Necesitas JDK 21, el SDK de Android 34 y Gradle 8.7.
+```mermaid
+flowchart LR
+  loc["Approximate location"] --> om["Open-Meteo<br/>forecast · geocoding"]
+  om --> app["Luma Clima<br/>forecast · 24 h chart · live background"]
+  rv["RainViewer + SIATA"] --> radar["Radar<br/>Leaflet map"]
+  usgs["USGS feed"] --> alerts["Warnings<br/>rain · earthquakes · reports"]
+  app --> widget["Clock widget"]
+  app --> prov["WeatherProvider<br/>for Luma Panel"]
+  alarm["Alarms<br/>sound or YouTube"] --> widget
+```
+
+Everything is requested straight from public services on the phone. There is no server of its own.
+
+## Build
+
+You need JDK 21, the Android SDK 34 and Gradle 8.7.
 
 ```bash
+git clone https://github.com/Santiagoc57/LumaWeather.git
+cd LumaWeather
 gradle :app:assembleDebug
 ```
 
-El APK queda en `app/build/outputs/apk/debug/app-debug.apk`.
+The APK ends up in `app/build/outputs/apk/debug/app-debug.apk`.
 
-Cada push compila en **GitHub Actions** y deja el APK como artefacto `LumaWeather-APK`. Para firmar siempre con la misma clave, guarda en los secretos `LUMA_KEYSTORE_B64` y `LUMA_KEYSTORE_PASSWORD`. Sin ellos se firma con la clave de depuración. La clave **nunca** se guarda en el repositorio.
+Every push is built in **GitHub Actions** and the APK is attached as the `LumaWeather-APK` artifact. To always sign
+with the same key, add the secrets `LUMA_KEYSTORE_B64` and `LUMA_KEYSTORE_PASSWORD`. Without them the debug key is
+used. The key is **never** stored in the repository.
 
-## Estructura
+## Project structure
 
-```
+```text
 app/src/main/java/com/lumacontrol/clima/
-  WeatherActivity, Weather, HourChart, SkyView, SceneView   pronóstico y fondo vivo
+  WeatherActivity, Weather, HourChart, SkyView, SceneView   forecast and live background
   RadarActivity (+ assets/radar.html)                       radar
-  RainAlert, Reports, Quakes, Places                        avisos y lugares
-  ClockWidget, WeatherProvider                              widget y proveedor para otras apps Luma
-  LumaAlarm, AlarmSetupActivity, AlarmRingActivity, AlarmFire, AlarmSafety, AlarmImport   alarmas
+  RainAlert, Reports, Quakes, Places                        warnings and places
+  ClockWidget, WeatherProvider                              widget and provider for other Luma apps
+  LumaAlarm, AlarmSetupActivity, AlarmRingActivity, AlarmFire, AlarmSafety, AlarmImport   alarms
 ```
 
-`WeatherProvider` comparte el clima actual con las otras apps Luma firmadas con la misma clave (`content://com.lumacontrol.clima.weather/now`).
+`WeatherProvider` shares the current weather with the other Luma apps signed with the same key
+(`content://com.lumacontrol.clima.weather/now`).
 
-## Privacidad
+## Privacy
 
-Ubicación aproximada, nunca la exacta. Sin cuentas ni analítica.
+Approximate location, never the exact one. No accounts and no analytics.
 
-## Créditos
+## Credits
 
-| Servicio o recurso | Uso |
-|---|---|
-| [Open-Meteo](https://open-meteo.com) (CC BY 4.0) | pronóstico y geocodificación |
-| [RainViewer](https://www.rainviewer.com/api.html) | radar de lluvia |
-| [SIATA](https://siata.gov.co) | radar local (Valle de Aburrá) |
-| [USGS Earthquake feeds](https://earthquake.usgs.gov/earthquakes/feed/) | sismos |
-| [Leaflet](https://leafletjs.com) (BSD-2) | mapa |
-| Esri World Canvas | mapa base |
-| [NASA GIBS](https://earthdata.nasa.gov/gibs) | capa de satélite |
+| Service or resource | Used for |
+| --- | --- |
+| [Open-Meteo](https://open-meteo.com) (CC BY 4.0) | forecast and geocoding |
+| [RainViewer](https://www.rainviewer.com/api.html) | rain radar |
+| [SIATA](https://siata.gov.co) | local radar (Aburrá Valley) |
+| [USGS Earthquake feeds](https://earthquake.usgs.gov/earthquakes/feed/) | earthquakes |
+| [Leaflet](https://leafletjs.com) (BSD-2) | map |
+| Esri World Canvas | base map |
+| [NASA GIBS](https://earthdata.nasa.gov/gibs) | satellite layer |
 
-Licencia del código: [MIT](LICENSE).
+Code license: [MIT](LICENSE). Part of the [Luma](https://github.com/Santiagoc57/LumaBright) family of Android apps.
