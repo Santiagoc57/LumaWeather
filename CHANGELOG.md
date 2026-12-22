@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.2 · 2026-12-22
+- Aviso cuando hay versión nueva: una vez al día mira las publicaciones de LumaBright en GitHub, sin mandar datos. También en Ayuda › Buscar versión nueva.
+
 ## 1.1.1 · 2026-12-21
 - El cielo animado gasta menos batería: estrellas, nubes y sol se dibujan a 25 cuadros por segundo; lluvia y nieve siguen igual.
 
