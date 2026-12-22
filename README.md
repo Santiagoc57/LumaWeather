@@ -1,14 +1,12 @@
-<div align="center">
-  <img src="docs/banner.svg" alt="Luma Weather" width="880">
-  <p><sub><strong>🇺🇸 English</strong> · <a href="docs/README.es.md">🇪🇸 Español</a></sub></p>
-  <p>
-    <a href="https://github.com/Santiagoc57/LumaWeather/actions"><img src="https://github.com/Santiagoc57/LumaWeather/actions/workflows/build.yml/badge.svg" alt="Build"></a>
-    <img src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white" alt="Android 8.0+">
-    <img src="https://img.shields.io/badge/no%20accounts-no%20API%20keys-1e88e5" alt="No accounts, no API keys">
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
-  </p>
-  <p><strong>An Android app for weather, rain radar and alarms that actually ring. No accounts and no API keys: it only uses open services.</strong></p>
-</div>
+# Luma Clima
+
+Check the next 24 hours and follow the rain radar.
+
+**[Get started](#build)** · [Español](docs/README.es.md) · [Contact](https://github.com/Santiagoc57/LumaWeather/issues/new?title=Contact%20%7C%20Luma%20Clima) · [![CI](https://github.com/Santiagoc57/LumaWeather/actions/workflows/build.yml/badge.svg)](https://github.com/Santiagoc57/LumaWeather/actions/workflows/build.yml)
+
+**Try it.** Open the hourly forecast on Android and compare it with the rain radar. Forecast and radar updates need a network connection. Check the coverage area below.
+
+<img src="docs/assets/social-preview.png" width="480" alt="Luma Clima · Android · Forecast">
 
 **Luma Weather** (called *Luma Clima* inside the app) shows the weather the way you want to read it in the morning:
 the next 24 hours as one smooth chart, an animated rain radar, warnings when rain gets close, and alarms that can wake
@@ -92,3 +90,11 @@ Approximate location, never the exact one. No accounts and no analytics.
 | [NASA GIBS](https://earthdata.nasa.gov/gibs) | satellite layer |
 
 Code license: [MIT](LICENSE). Part of the [Luma](https://github.com/Santiagoc57/LumaBright) family of Android apps.
+
+## Contact and contributions
+
+Interested in Luma Clima or a collaboration? [Feel free to contact me on GitHub](https://github.com/Santiagoc57/LumaWeather/issues/new?title=Contact%20%7C%20Luma%20Clima).
+
+[Report a bug](https://github.com/Santiagoc57/LumaWeather/issues/new?template=bug.md) or [suggest a feature](https://github.com/Santiagoc57/LumaWeather/issues/new?template=feature.md). For a first contribution, try the setup guide and send a correction for any step that was unclear.
+
+Issues are public. Leave out personal data and credentials. If this helped, consider a star or [explore my other projects](https://github.com/Santiagoc57?tab=repositories).
