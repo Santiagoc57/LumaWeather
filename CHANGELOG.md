@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.1.1 · 2026-12-21
+- El cielo animado gasta menos batería: estrellas, nubes y sol se dibujan a 25 cuadros por segundo; lluvia y nieve siguen igual.
+
 ## 1.1 · 2026-12-21
 - Bienvenida animada la primera vez, pantalla de Ayuda con privacidad e invitar a alguien, y «Borrar todo».
 
