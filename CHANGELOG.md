@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.1 · 2026-12-21
+- Bienvenida animada la primera vez, pantalla de Ayuda con privacidad e invitar a alguien, y «Borrar todo».
+
 ## 2026-12-15
 - Sol y calor: suelo, subida desde las 7, nubes, UV por hora, riesgo de incendio y ranking de calor.
 

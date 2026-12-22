@@ -27,6 +27,7 @@ phone; there is no server in between.
 | **Places** | Several saved places, compared side by side with a single request. |
 | **Widget** | Clock, next alarm and weather, resizable. |
 | **Alarms** | Several named alarms with days, phone sound or YouTube, gradual volume, full screen with snooze and swipe to stop, and fallbacks so it always rings. |
+| **Welcome and help** | An animated first-run tour, how to use the app, what happens to your data, a way to share the app, and a button to erase everything. |
 
 ## How it works
 
@@ -68,6 +69,7 @@ app/src/main/java/com/lumacontrol/clima/
   RainAlert, Reports, Quakes, Places                        warnings and places
   ClockWidget, WeatherProvider                              widget and provider for other Luma apps
   LumaAlarm, AlarmSetupActivity, AlarmRingActivity, AlarmFire, AlarmSafety, AlarmImport   alarms
+  WelcomeActivity, HelpActivity                             welcome, help and sharing
 ```
 
 `WeatherProvider` shares the current weather with the other Luma apps signed with the same key

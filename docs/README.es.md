@@ -22,6 +22,7 @@ App Android de **clima, radar de lluvia y alarmas**. Sin cuentas ni API keys: us
 | **Lugares** | Varios lugares guardados, comparados lado a lado en una sola consulta. |
 | **Widget** | Reloj, próxima alarma y clima, redimensionable. |
 | **Alarmas** | Varias alarmas con nombre y días, sonido del teléfono o de YouTube, subida gradual de volumen, pantalla completa con posponer y deslizar para detener, y respaldos para que siempre suene. |
+| **Bienvenida y ayuda** | Un recorrido animado la primera vez, cómo se usa, qué pasa con tus datos, pasarle la app a alguien y un botón para borrar todo. |
 
 ## Cómo funciona
 
@@ -59,6 +60,7 @@ app/src/main/java/com/lumacontrol/clima/
   RainAlert, Reports, Quakes, Places                        avisos y lugares
   ClockWidget, WeatherProvider                              widget y proveedor para otras apps Luma
   LumaAlarm, AlarmSetupActivity, AlarmRingActivity, AlarmFire, AlarmSafety, AlarmImport   alarmas
+  WelcomeActivity, HelpActivity                             bienvenida, ayuda y compartir
 ```
 
 `WeatherProvider` comparte el clima actual con las otras apps Luma firmadas con la misma clave (`content://com.lumacontrol.clima.weather/now`).
